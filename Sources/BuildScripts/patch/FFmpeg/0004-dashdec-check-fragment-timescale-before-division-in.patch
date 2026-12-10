@@ -1,0 +1,43 @@
+From 6a351a3113e407885a6ca6787b55fbf1b78cbee5 Mon Sep 17 00:00:00 2001
+From: Steven Liu <lq@chinaffmpeg.org>
+Date: Mon, 6 Jul 2026 08:04:20 +0800
+Subject: [PATCH] avformat/dashdec: check fragment_timescale before division in
+ refresh_manifest
+
+fix issue: issues/23057 POC4
+
+In refresh_manifest(), when timelines are present, fragment_timescale is
+used as the denominator to compute currentTime. If fragment_timescale is
+zero (e.g., timescale attribute missing from a crafted manifest with
+SegmentTimeline), this results in a division by zero.
+
+Add fragment_timescale > 0 guard to both the video and audio timeline
+processing paths to prevent the crash.
+
+Signed-off-by: Steven Liu <lq@chinaffmpeg.org>
+---
+ libavformat/dashdec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/libavformat/dashdec.c b/libavformat/dashdec.c
+index 45897eba33c4d..ba49677a095d8 100644
+--- a/libavformat/dashdec.c
++++ b/libavformat/dashdec.c
+@@ -1595,7 +1595,7 @@ static int refresh_manifest(AVFormatContext *s)
+     for (i = 0; i < n_videos; i++) {
+         struct representation *cur_video = videos[i];
+         struct representation *ccur_video = c->videos[i];
+-        if (cur_video->timelines) {
++        if (cur_video->timelines && cur_video->fragment_timescale > 0) {
+             // calc current time
+             int64_t currentTime = get_segment_start_time_based_on_timeline(cur_video, cur_video->cur_seq_no) / cur_video->fragment_timescale;
+             // update segments
+@@ -1611,7 +1611,7 @@ static int refresh_manifest(AVFormatContext *s)
+     for (i = 0; i < n_audios; i++) {
+         struct representation *cur_audio = audios[i];
+         struct representation *ccur_audio = c->audios[i];
+-        if (cur_audio->timelines) {
++        if (cur_audio->timelines && cur_audio->fragment_timescale > 0) {
+             // calc current time
+             int64_t currentTime = get_segment_start_time_based_on_timeline(cur_audio, cur_audio->cur_seq_no) / cur_audio->fragment_timescale;
+             // update segments
