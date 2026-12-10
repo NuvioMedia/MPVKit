@@ -263,8 +263,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "Libavformat",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/0.41.0-n8.1.2/Libavformat.xcframework.zip",
-            checksum: "962c010aa2c4b369cf8f6efa2b0bd26e0a2392d58a1487e6a2be8c3d73044d45"
+            url: "https://github.com/NuvioMedia/MPVKit/releases/download/0.41.0-n8.1.2-nuvio.6/Libavformat.xcframework.zip",
+            checksum: "bb1d318f8ed44d1c9366611236a67e6bf8511c724c30f7ab6bf680b6e2efb66d"
         ),
         .binaryTarget(
             name: "Libavfilter",
@@ -301,7 +301,7 @@ let package = Package(
 
         .binaryTarget(
             name: "Libmpv",
-            url: "https://github.com/WhiteGiso/MPVKit/releases/download/0.41.0-n8.1.2-nuvio.5-long-form-video.2/Libmpv.xcframework.zip",
+            url: "https://github.com/NuvioMedia/MPVKit/releases/download/0.41.0-n8.1.2-nuvio.6/Libmpv.xcframework.zip",
             checksum: "8d1b2b098615ecfb4cf0c29e11a50a0377c385ef0c74ba6b11e89d5856d067eb"
         ),
         //AUTO_GENERATE_TARGETS_END//
